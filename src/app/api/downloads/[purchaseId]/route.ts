@@ -1,11 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 
 // GET /api/downloads/[purchaseId] - Download skin (1x only, then delete)
 export async function GET(
-  req: Request,
-  { params }: { params: { purchaseId: string } }
+  req: NextRequest,
+  { params }: { params: Promise<{ purchaseId: string }> }
 ) {
   try {
     const session = await auth();
@@ -21,7 +21,7 @@ export async function GET(
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    const { purchaseId } = params;
+    const { purchaseId } = await params;
 
     const purchase = await prisma.purchase.findFirst({
       where: { id: purchaseId, userId: user.id, status: "completed" },
@@ -60,7 +60,7 @@ export async function GET(
     // Delete skinData from the skin record after download
     await prisma.skin.update({
       where: { id: purchase.skinId },
-      data: { skinData: null },
+      data: { skinData: "" },
     });
 
     // Decode base64 and return as file

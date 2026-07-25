@@ -50,13 +50,13 @@
     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
   }
   .badge-primary {
-    @apply badge bg-primary/20 text-primary-light;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary-light;
   }
   .badge-success {
-    @apply badge bg-success/20 text-success;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/20 text-success;
   }
   .badge-danger {
-    @apply badge bg-danger/20 text-danger;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-danger/20 text-danger;
   }
 }
 

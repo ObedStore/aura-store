@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 
 // GET /api/skins - Get all available skins
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search") || "";
@@ -63,7 +63,6 @@ export async function GET(req: Request) {
     const categoriesResult = await prisma.skin.findMany({
       select: { category: true },
       distinct: ["category"],
-      where: { category: { not: null } },
     });
 
     const categories = categoriesResult
